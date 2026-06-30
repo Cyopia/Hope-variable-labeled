@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CS2 Loadout Maker</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===================== START SCREEN ===================== -->
+<div id="start-screen" class="screen active">
+  <div class="start-box">
+    <div class="logo">CS<span>2</span></div>
+    <h1>LOADOUT MAKER</h1>
+    <p class="subtitle">Set a budget, then equip skins for every gun in your loadout.</p>
+    <label for="budget-input">YOUR BUDGET (USD)</label>
+    <div class="budget-input-row">
+      <span class="dollar">$</span>
+      <input type="number" id="budget-input" min="1" step="1" placeholder="500" value="500">
+    </div>
+    <button id="start-btn">START BUYING</button>
+    <p class="price-note">Prices are a static reference snapshot in the style of
+      <a href="https://csgoskins.gg/" target="_blank" rel="noopener">csgoskins.gg</a> —
+      csgoskins.gg blocks automated requests from browser apps, so live prices
+      can't be pulled directly into this page. See the note in <code>data.js</code>
+      for how to wire up a real price feed.</p>
+  </div>
+</div>
+
+<!-- ===================== BUY SCREEN ===================== -->
+<div id="buy-screen" class="screen">
+  <header class="hud">
+    <div class="hud-left">
+      <div class="logo small">CS<span>2</span></div>
+      <div class="team-toggle">
+        <button data-team="CT" class="active">CT</button>
+        <button data-team="T">T</button>
+      </div>
+    </div>
+    <div class="money">
+      <div class="money-item"><span class="money-label">Budget</span><strong id="hud-budget">$0</strong></div>
+      <div class="money-item"><span class="money-label">Spent</span><strong id="hud-spent">$0</strong></div>
+      <div class="money-item remaining"><span class="money-label">Remaining</span><strong id="hud-remaining">$0</strong></div>
+    </div>
+    <button id="reset-btn" title="Start over with a new budget">RESTART</button>
+  </header>
+
+  <div class="buy-body">
+    <nav class="cat-tabs" id="cat-tabs"></nav>
+
+    <main class="cat-panel">
+      <div class="gun-tabs" id="gun-tabs"></div>
+
+      <div class="skin-toolbar">
+        <label for="sort-select">Sort</label>
+        <select id="sort-select">
+          <option value="low-high">Price: Low to High</option>
+          <option value="high-low">Price: High to Low</option>
+          <option value="rarity">Rarity</option>
+          <option value="budget-range">Price Range (Budget-Based)</option>
+        </select>
+        <span class="range-info" id="range-info-icon" title="">ⓘ</span>
+      </div>
+      <div id="range-advisory" class="advisory hidden"></div>
+
+      <div class="skin-grid" id="skin-grid"></div>
+    </main>
+
+    <aside class="loadout-panel">
+      <h2>Your Loadout</h2>
+      <div id="loadout-list" class="loadout-list"></div>
+      <div class="loadout-total">
+        <span>Total Spent</span>
+        <strong id="loadout-total">$0</strong>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
